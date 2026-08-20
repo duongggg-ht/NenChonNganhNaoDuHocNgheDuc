@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bạn hợp nhóm ngành nào tại Đức? — Quiz định hướng</title>
+<meta name="description" content="Quiz 16 câu giúp bạn xác định nhóm ngành nghề phù hợp nhất trước khi chọn chương trình đào tạo nghề (Ausbildung) tại Đức." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root {
+  --red: #d81e2c;
+  --red-dark: #9c141f;
+  --red-tint: #fdecec;
+  --ink: #1c1a17;
+  --ink-soft: #57524a;
+  --paper: #ffffff;
+  --paper-soft: #faf8f5;
+  --line: #e8e2d8;
+  --line-strong: #d8d0c2;
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-soft: 0 1px 2px rgba(28, 26, 23, 0.06), 0 8px 24px -12px rgba(28, 26, 23, 0.14);
+  --shadow-card: 0 1px 0 rgba(28, 26, 23, 0.04), 0 12px 32px -16px rgba(28, 26, 23, 0.18);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 8% -10%, var(--red-tint) 0%, transparent 55%),
+    var(--paper-soft);
+  min-height: 100vh;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+button { font-family: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+:focus-visible {
+  outline: 2.5px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.mono { font-family: var(--font-mono); letter-spacing: 0.02em; }
+
+/* thin top rail — the "platform edge" line, present on every screen */
+body::before {
+  content: "";
+  display: block;
+  height: 5px;
+  width: 100%;
+  background: repeating-linear-gradient(90deg, var(--red) 0 26px, transparent 26px 34px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+#app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) 20px 80px;
+}
+
+/* ============================================================
+   SHARED
+   ============================================================ */
+.board-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--red-dark);
+  background: var(--red-tint);
+  border: 1px solid #f6d3d5;
+  padding: 7px 12px 7px 10px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+.board-label .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+.accent { color: var(--red); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 6px 16px -4px rgba(216, 30, 44, 0.55);
+}
+.btn-primary:hover:not(:disabled) { background: var(--red-dark); transform: translateY(-1px); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.btn-primary .arrow { transition: transform 0.15s ease; }
+.btn-primary:hover:not(:disabled) .arrow { transform: translateX(3px); }
+.btn-lg { padding: 15px 26px; font-size: 16px; }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+}
+.btn-ghost:hover:not(:disabled) { border-color: var(--red); color: var(--red-dark); }
+.btn-sm { padding: 9px 14px; font-size: 13.5px; }
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: var(--shadow-soft);
+}
+.panel-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.01em;
+  margin: 0 0 16px;
+}
+.fine-print { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; margin: 10px 0 0; }
+.hidden { display: none; }
+
+/* ============================================================
+   LANDING
+   ============================================================ */
+.landing { padding-top: 8px; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 9vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  text-transform: uppercase;
+}
+
+.hero-sub {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  margin: 0 0 24px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-bottom: 30px;
+}
+.meta-row .sep { color: var(--line-strong); }
+
+.group-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 36px;
+}
+@media (min-width: 560px) { .group-preview { grid-template-columns: repeat(6, 1fr); } }
+
+.chip-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.chip-preview:hover { border-color: var(--red); transform: translateY(-2px); }
+.chip-code { font-size: 11px; color: var(--red-dark); font-weight: 600; }
+.chip-name { font-size: 12.5px; color: var(--ink-soft); }
+
+.icon { display: inline-flex; width: 22px; height: 22px; color: var(--red); }
+.icon svg { width: 100%; height: 100%; }
+.icon-lg { width: 34px; height: 34px; }
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.progress-track {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  height: 6px;
+}
+.progress-seg {
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-seg.is-current { box-shadow: 0 0 0 2px var(--red-tint) inset; }
+.progress-seg-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+.qcount { font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red-dark);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.eyebrow .sep { color: var(--line-strong); }
+
+.q-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(24px, 4.4vw, 32px);
+  line-height: 1.15;
+  margin: 0 0 26px;
+  max-width: 26ch;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+
+.option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  animation: rise 0.35s ease backwards;
+}
+.options .option-card:nth-child(1) { animation-delay: 0.02s; }
+.options .option-card:nth-child(2) { animation-delay: 0.06s; }
+.options .option-card:nth-child(3) { animation-delay: 0.10s; }
+.options .option-card:nth-child(4) { animation-delay: 0.14s; }
+.options .option-card:nth-child(5) { animation-delay: 0.18s; }
+.options .option-card:nth-child(6) { animation-delay: 0.22s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.option-card:hover { border-color: var(--red); background: var(--red-tint); }
+.option-card.is-selected {
+  border-color: var(--red);
+  background: var(--red-tint);
+  box-shadow: 0 0 0 1px var(--red) inset;
+}
+.opt-badge {
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+.is-selected .opt-badge { background: var(--red); border-color: var(--red); color: #fff; }
+.opt-text { font-size: 15px; line-height: 1.45; padding-top: 2px; }
+
+.quiz-nav { display: flex; justify-content: space-between; gap: 12px; }
+
+/* ============================================================
+   RESULTS — Boarding pass / split-flap board
+   ============================================================ */
+.boarding-pass {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: stretch;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+@media (max-width: 620px) {
+  .boarding-pass { grid-template-columns: 1fr; }
+  .pass-divider { flex-direction: row; width: 100%; height: 1px; }
+  .pass-divider .notch { width: auto; height: 6px; flex: 1; }
+}
+
+.pass-main { padding: 26px 24px; }
+.pass-eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: #f2a9ae;
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.badge-clear { background: #2fae66; color: #06230f; }
+.badge-overlap { background: #e8b64a; color: #2a1c00; }
+
+.pass-group { display: flex; gap: 16px; align-items: flex-start; }
+.pass-group .icon { color: var(--red); background: #fff; border-radius: 9px; padding: 6px; flex-shrink: 0; }
+.pass-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 30px);
+  font-weight: 700;
+  margin: 0 0 8px;
+  line-height: 1.05;
+}
+.pass-blurb { font-size: 13.5px; line-height: 1.55; color: #cfc9c2; margin: 0; max-width: 42ch; }
+
+.pass-divider {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 1px;
+  background: rgba(255,255,255,0.12);
+}
+.pass-divider .notch {
+  width: 10px; height: 10px;
+  background: var(--paper-soft);
+  border-radius: 50%;
+  margin-left: -4.5px;
+}
+
+.pass-score {
+  padding: 26px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 160px;
+  background: linear-gradient(180deg, rgba(216,30,44,0.18), transparent);
+}
+.flap-number { display: flex; gap: 4px; }
+.flap-digit {
+  display: inline-block;
+  width: 34px; height: 46px;
+  background: #2a2723;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+.flap-digit-inner {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  color: #fff;
+  transform: translateY(6px);
+  opacity: 0;
+  transition: none;
+}
+.flap-digit.flap-play .flap-digit-inner {
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.35s ease;
+  transform: translateY(0);
+  opacity: 1;
+}
+.flap-digit::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px; background: rgba(0,0,0,0.4);
+}
+.score-label { font-size: 11px; color: #cfc9c2; letter-spacing: 0.08em; margin-top: 6px; }
+.score-code { font-size: 10.5px; color: #8b857c; }
+
+.dim-bars { display: flex; flex-direction: column; gap: 12px; }
+.dim-row {
+  display: grid;
+  grid-template-columns: 30px 168px 1fr 30px;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .dim-row { grid-template-columns: 26px 1fr 30px; }
+  .dim-name { display: none; }
+}
+.dim-code { font-size: 11.5px; color: var(--red-dark); font-weight: 700; }
+.dim-name { font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dim-track { height: 8px; background: var(--paper-soft); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.dim-fill { height: 100%; background: linear-gradient(90deg, var(--red-dark), var(--red)); border-radius: 5px; transition: width 0.5s ease; }
+.dim-val { font-size: 12.5px; text-align: right; color: var(--ink-soft); }
+
+.depboard { display: flex; flex-direction: column; }
+.depboard-row {
+  display: grid;
+  grid-template-columns: 26px 22px 172px 1fr 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px dashed var(--line);
+}
+.depboard-row:last-child { border-bottom: none; }
+@media (max-width: 560px) {
+  .depboard-row { grid-template-columns: 20px 20px 1fr 28px; gap: 8px; }
+  .depboard-bar { display: none; }
+}
+.medal { font-size: 16px; text-align: center; }
+.depboard-name { font-size: 14.5px; font-weight: 600; }
+.depboard-bar { height: 7px; background: var(--paper-soft); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.depboard-fill { height: 100%; background: var(--red); border-radius: 5px; transition: width 0.5s ease; }
+.depboard-score { font-size: 13px; text-align: right; color: var(--ink-soft); }
+
+.results-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+.career-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.career-chip {
+  font-size: 13.5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--red-tint);
+  border: 1px solid #f6d3d5;
+  color: var(--red-dark);
+  font-weight: 500;
+}
+
+.roadmap { display: flex; flex-direction: column; }
+.roadmap-step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.roadmap-step:last-child { border-bottom: none; }
+.roadmap-n {
+  font-size: 13px;
+  color: var(--red);
+  font-weight: 700;
+  padding-top: 2px;
+}
+.roadmap-step h4 { margin: 0 0 4px; font-size: 15.5px; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.01em; }
+.roadmap-step p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ============================================================
+   MOTION + A11Y
+   ============================================================ */
+.flap-in { animation: rise 0.4s ease backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   DATA — trích xuất từ tài liệu logic "Bạn hợp nhóm ngành nào tại Đức?"
+   10 Dimensions: D1..D10
+   4 Layers: A(Q1-4,20%) B(Q5-8,25%) C(Q9-12,25%) D(Q13-16,30%)
+   6 Nhóm ngành: C T F S B P
+   ============================================================ */
+
+const DIMENSIONS = [
+  { id: "D1",  name: "Care Orientation",        label: "Hướng chăm sóc con người" },
+  { id: "D2",  name: "Technical Problem Solving",label: "Giải quyết vấn đề kỹ thuật" },
+  { id: "D3",  name: "Product Creation",         label: "Tạo ra sản phẩm cụ thể" },
+  { id: "D4",  name: "Service & Operation",      label: "Dịch vụ & vận hành" },
+  { id: "D5",  name: "Customer & Business",      label: "Khách hàng & kinh doanh" },
+  { id: "D6",  name: "Precision & Procedure",    label: "Chính xác & quy trình" },
+  { id: "D7",  name: "Practical & Manual",       label: "Thực hành & thao tác tay" },
+  { id: "D8",  name: "Adaptability & Pressure",  label: "Thích ứng & chịu áp lực" },
+  { id: "D9",  name: "Communication & People",   label: "Giao tiếp & con người" },
+  { id: "D10", name: "Autonomy & Creativity",    label: "Chủ động & sáng tạo" },
+];
+
+// Nhóm ngành
+const GROUPS = {
+  C: {
+    code: "C", name: "Chăm sóc & Sức khỏe", short: "Care",
+    blurb: "Đối tượng chính là con người. Bạn tạo giá trị bằng cách chăm sóc, hỗ trợ và cải thiện sức khỏe / thể trạng của người khác — với trách nhiệm cao, quy trình rõ ràng, cần chính xác và giao tiếp tốt.",
+    reality: "Người phù hợp cần chấp nhận: trách nhiệm cao, tuân thủ quy trình, tiếp xúc trực tiếp với con người, có phần việc lặp lại, và sai sót có thể để lại hậu quả nghiêm trọng.",
+    careers: ["Điều dưỡng", "Trợ lý nha khoa", "Trợ lý y khoa", "Thể thao & sức khỏe"],
+    icon: "care",
+  },
+  T: {
+    code: "T", name: "Kỹ thuật & Cơ khí", short: "Technical",
+    blurb: "Đối tượng chính là máy móc, thiết bị, vật liệu và hệ thống. Bạn tạo giá trị bằng cách chế tạo, vận hành, sửa chữa hoặc tối ưu các hệ thống / sản phẩm kỹ thuật.",
+    reality: "Người phù hợp thoải mái với chu trình đo → kiểm tra → xác định lỗi → điều chỉnh → kiểm tra lại, không ngại việc lặp lại, độ chính xác cao và môi trường xưởng / công trường.",
+    careers: ["Cơ khí", "Cơ khí chính xác", "Cơ khí - ô tô", "Kỹ thuật điện", "Cơ khí - điện tử", "Kết cấu kim loại", "Lắp đặt đường ống", "Xây dựng", "Công nghệ bề mặt", "Thiết kế sản phẩm kỹ thuật"],
+    icon: "technical",
+  },
+  F: {
+    code: "F", name: "Ẩm thực & Sản xuất thực phẩm", short: "Food",
+    blurb: "Đối tượng chính là nguyên liệu, biến chúng thành sản phẩm thực phẩm đạt chuẩn về chất lượng, hình thức và thời gian.",
+    reality: "Môi trường làm việc nhanh, nhiều thao tác, đứng nhiều giờ, và phải đảm bảo sản phẩm đúng yêu cầu — thích nấu ăn thôi là chưa đủ để khẳng định phù hợp nhóm này.",
+    careers: ["Đầu bếp", "Làm bánh", "Chế biến thực phẩm"],
+    icon: "food",
+  },
+  S: {
+    code: "S", name: "Dịch vụ & Vận hành", short: "Service",
+    blurb: "Đối tượng chính là khách hàng, hành khách, hàng hoá và các hoạt động vận hành. Bạn đảm bảo dịch vụ thuận tiện, trải nghiệm tốt và hoạt động thông suốt, đúng thời gian.",
+    reality: "Người phù hợp cần chấp nhận lịch trình, deadline, phối hợp nhiều bên, tình huống phát sinh và trách nhiệm về tiến độ / vận hành.",
+    careers: ["Nhà hàng – khách sạn", "Logistics", "Quản lý kho vận", "Lái xe", "Lái tàu"],
+    icon: "service",
+  },
+  B: {
+    code: "B", name: "Bán lẻ, Kinh doanh & Văn phòng", short: "Business",
+    blurb: "Đối tượng chính là khách hàng, sản phẩm / dịch vụ và dữ liệu. Bạn kết nối nhu cầu khách hàng với giải pháp phù hợp, hỗ trợ giao dịch và vận hành nghiệp vụ kinh doanh hiệu quả.",
+    reality: "Người phù hợp cần thoải mái với giao tiếp thường xuyên, đặt câu hỏi để hiểu nhu cầu, tư vấn, xử lý từ chối và làm việc với số liệu.",
+    careers: ["Nhân viên kinh doanh", "Nhân viên bán hàng", "Kinh doanh bán lẻ", "Tư vấn thuế"],
+    icon: "business",
+  },
+  P: {
+    code: "P", name: "Thủ công & Dịch vụ cá nhân", short: "Personal Craft",
+    blurb: "Đối tượng chính là sản phẩm cá nhân và khách hàng. Bạn tạo giá trị bằng kỹ năng thủ công, tính thẩm mỹ và khả năng cá nhân hoá cho từng khách hàng.",
+    reality: "Người phù hợp thường thích: làm bằng tay, tạo ra kết quả nhìn thấy được, và điều chỉnh theo nhu cầu từng người.",
+    careers: ["Thợ cắm hoa", "Cắt tóc"],
+    icon: "craft",
+  },
+};
+
+const GROUP_ORDER = ["C", "T", "F", "S", "B", "P"];
+
+// Group Dimension Weight matrix — D1..D10, đơn vị %
+const GROUP_WEIGHTS = {
+  C: [25, 5, 0, 3, 1, 35, 10, 5, 15, 1],
+  T: [0, 25, 5, 3, 1, 35, 20, 8, 1, 2],
+  F: [0, 3, 20, 10, 2, 15, 20, 15, 5, 10],
+  S: [0, 2, 1, 25, 15, 10, 5, 20, 20, 2],
+  B: [0, 5, 2, 10, 25, 5, 3, 15, 20, 15],
+  P: [0, 2, 20, 3, 5, 10, 20, 5, 15, 20],
+};
+
+// Layer weights
+const LAYER_WEIGHTS = { 1: 0.20, 2: 0.25, 3: 0.25, 4: 0.30 };
+const LAYER_META = {
+  1: { name: "Work Orientation", vn: "Định hướng giá trị", pct: 20 },
+  2: { name: "Work Style",       vn: "Phong cách làm việc", pct: 25 },
+  3: { name: "Work Demand",      vn: "Đặc thù công việc",   pct: 25 },
+  4: { name: "Behavioral Choice",vn: "Lựa chọn hành vi",    pct: 30 },
+};
+
+/* Mỗi option.scores theo thứ tự D1..D10 */
+const QUESTIONS = [
+  // ---------- LAYER 1 — WORK ORIENTATION ----------
+  {
+    id: "Q01", layer: 1,
+    text: "Trong công việc, điều gì khiến bạn cảm thấy mình đang tạo ra giá trị rõ ràng nhất?",
+    options: [
+      { k: "A", text: "Giúp một người được chăm sóc, hỗ trợ hoặc cải thiện tình trạng của họ.", scores: [5,0,0,1,1,2,1,1,4,0] },
+      { k: "B", text: "Giải quyết một vấn đề để máy móc, thiết bị hoặc hệ thống hoạt động tốt hơn.", scores: [0,5,1,1,0,4,3,2,0,1] },
+      { k: "C", text: "Tạo ra một sản phẩm cụ thể đạt yêu cầu về chất lượng.", scores: [0,2,5,1,0,4,4,2,0,2] },
+      { k: "D", text: "Đảm bảo một dịch vụ hoặc hoạt động được thực hiện đúng kế hoạch.", scores: [1,0,1,5,2,4,1,4,2,0] },
+      { k: "E", text: "Giúp khách hàng lựa chọn sản phẩm/dịch vụ phù hợp và hoàn tất công việc.", scores: [1,0,0,4,5,2,0,3,4,1] },
+      { k: "F", text: "Dùng kỹ năng cá nhân để tạo ra một sản phẩm/dịch vụ mang dấu ấn riêng.", scores: [0,1,4,1,2,3,4,2,2,5] },
+    ],
+  },
+  {
+    id: "Q02", layer: 1,
+    text: "Bạn thích nhìn thấy kết quả công việc của mình dưới dạng nào nhất?",
+    options: [
+      { k: "A", text: "Một người cảm thấy tốt hơn hoặc được hỗ trợ đúng cách.", scores: [5,0,0,2,1,2,1,1,4,0] },
+      { k: "B", text: "Một thiết bị/hệ thống hoạt động chính xác, ổn định.", scores: [0,5,0,1,0,5,3,1,0,1] },
+      { k: "C", text: "Một món ăn hoặc sản phẩm hoàn chỉnh có thể nhìn thấy, sử dụng hoặc thưởng thức.", scores: [0,1,5,1,0,4,4,2,0,2] },
+      { k: "D", text: "Một chuyến đi, đơn hàng hoặc hoạt động được hoàn thành đúng thời gian.", scores: [0,0,1,5,2,4,1,4,1,0] },
+      { k: "E", text: "Một khách hàng giải quyết được nhu cầu hoặc hoàn tất giao dịch.", scores: [1,0,0,3,5,1,0,3,5,1] },
+      { k: "F", text: "Một sản phẩm/dịch vụ có tính thẩm mỹ và được cá nhân hóa.", scores: [0,0,4,1,2,3,4,1,2,5] },
+    ],
+  },
+  {
+    id: "Q03", layer: 1,
+    text: "Nếu được lựa chọn một loại vấn đề để dành thời gian giải quyết, bạn nghiêng về:",
+    options: [
+      { k: "A", text: "Một người đang cần được hỗ trợ hoặc chăm sóc.", scores: [5,0,0,1,1,2,1,2,4,0] },
+      { k: "B", text: "Một thiết bị/hệ thống đang gặp lỗi.", scores: [0,5,0,1,0,5,3,2,0,1] },
+      { k: "C", text: "Một sản phẩm chưa đạt yêu cầu và cần hoàn thiện.", scores: [0,2,5,1,0,5,4,2,0,2] },
+      { k: "D", text: "Một công việc đang bị chậm hoặc quy trình gặp trục trặc.", scores: [0,1,1,5,1,4,1,5,1,0] },
+      { k: "E", text: "Một khách hàng chưa tìm được lựa chọn phù hợp.", scores: [1,0,0,3,5,1,0,4,5,2] },
+      { k: "F", text: "Một sản phẩm chưa đạt được hình thức hoặc phong cách mong muốn.", scores: [0,0,5,1,1,3,4,1,1,5] },
+    ],
+  },
+  {
+    id: "Q04", layer: 1,
+    text: "Nếu được trải nghiệm thử một công việc trong một ngày, bạn tò mò nhất về:",
+    options: [
+      { k: "A", text: "Chăm sóc và hỗ trợ một người.", scores: [5,0,0,1,1,2,1,2,5,0] },
+      { k: "B", text: "Lắp ráp, vận hành hoặc xử lý một thiết bị.", scores: [0,5,0,1,0,4,5,2,0,1] },
+      { k: "C", text: "Chế biến một món ăn hoặc sản phẩm thực phẩm.", scores: [0,1,5,1,0,4,5,3,1,2] },
+      { k: "D", text: "Điều phối, giao nhận hoặc đảm bảo hoạt động diễn ra đúng kế hoạch.", scores: [0,0,0,5,2,4,1,5,2,1] },
+      { k: "E", text: "Tư vấn và làm việc trực tiếp với khách hàng.", scores: [1,0,0,4,5,1,0,4,5,2] },
+      { k: "F", text: "Cắt tóc, cắm hoa hoặc tạo ra một sản phẩm bằng kỹ năng thủ công.", scores: [0,0,5,1,2,4,5,2,3,5] },
+    ],
+  },
+
+  // ---------- LAYER 2 — WORK STYLE ----------
+  {
+    id: "Q05", layer: 2,
+    text: "Khi học một kỹ năng mới, cách nào khiến bạn cảm thấy phù hợp nhất?",
+    options: [
+      { k: "A", text: "Được hướng dẫn từng bước rồi thực hành theo đúng quy trình.", scores: [1,2,1,2,0,5,4,1,1,0] },
+      { k: "B", text: "Hiểu nguyên lý trước rồi tự tìm cách thực hiện.", scores: [0,5,1,1,0,3,2,3,0,4] },
+      { k: "C", text: "Quan sát cách làm mẫu rồi trực tiếp thực hành.", scores: [1,2,3,1,0,4,5,2,1,2] },
+      { k: "D", text: "Bắt đầu làm và điều chỉnh theo tình huống thực tế.", scores: [0,2,2,2,1,2,4,5,1,4] },
+    ],
+  },
+  {
+    id: "Q06", layer: 2,
+    text: "Bạn được giao một công việc có thể thực hiện theo nhiều cách khác nhau. Bạn thường:",
+    options: [
+      { k: "A", text: "Chọn cách có quy trình rõ ràng và ít rủi ro nhất.", scores: [1,1,1,2,0,5,2,1,0,0] },
+      { k: "B", text: "Phân tích rồi tìm cách làm hiệu quả hơn.", scores: [0,5,1,2,0,3,2,3,0,4] },
+      { k: "C", text: "Chọn cách giúp tạo ra kết quả tốt nhất về chất lượng sản phẩm.", scores: [0,2,5,1,0,5,4,2,0,3] },
+      { k: "D", text: "Linh hoạt thay đổi cách làm tùy tình huống.", scores: [0,2,1,4,1,1,2,5,2,4] },
+    ],
+  },
+  {
+    id: "Q07", layer: 2,
+    text: "Bạn cảm thấy thế nào với công việc đòi hỏi đứng, di chuyển hoặc thao tác bằng tay trong phần lớn thời gian?",
+    options: [
+      { k: "A", text: "Rất phù hợp.", scores: [1,2,2,2,0,2,5,3,1,2] },
+      { k: "B", text: "Khá phù hợp.", scores: [1,2,2,2,0,2,4,2,1,1] },
+      { k: "C", text: "Có thể làm nhưng không phải lựa chọn ưu tiên.", scores: [1,1,1,2,1,1,2,1,1,1] },
+      { k: "D", text: "Tôi thích công việc ít vận động hơn.", scores: [0,2,0,1,2,1,0,1,2,2] },
+    ],
+  },
+  {
+    id: "Q08", layer: 2,
+    text: "Nếu phải làm một công việc tương tự nhiều lần, bạn thấy điều nào đúng với mình nhất?",
+    options: [
+      { k: "A", text: "Tôi thấy ổn nếu mỗi lần đều cần đảm bảo đúng tiêu chuẩn.", scores: [2,2,2,2,0,5,2,1,1,0] },
+      { k: "B", text: "Tôi thích tìm cách cải thiện để làm nhanh và hiệu quả hơn.", scores: [0,5,2,2,0,3,2,4,0,4] },
+      { k: "C", text: "Tôi cần có sự thay đổi để duy trì hứng thú.", scores: [1,2,2,2,1,1,1,5,2,4] },
+      { k: "D", text: "Tôi thích những công việc mà mỗi khách hàng/tình huống lại khác nhau.", scores: [1,1,1,4,3,1,1,5,5,3] },
+    ],
+  },
+
+  // ---------- LAYER 3 — WORK DEMAND ----------
+  {
+    id: "Q09", layer: 3,
+    text: "Nếu công việc yêu cầu bạn chịu trách nhiệm trực tiếp cho sự an toàn hoặc sức khỏe của người khác, bạn cảm thấy:",
+    options: [
+      { k: "A", text: "Tôi sẵn sàng đảm nhận trách nhiệm đó.", scores: [5,1,0,2,1,5,2,4,4,0] },
+      { k: "B", text: "Tôi có thể đảm nhận nếu được đào tạo và có quy trình rõ ràng.", scores: [3,1,0,2,1,5,2,2,2,0] },
+      { k: "C", text: "Tôi sẽ khá áp lực với trách nhiệm này.", scores: [1,1,0,2,0,3,1,1,1,0] },
+      { k: "D", text: "Tôi không muốn công việc có mức trách nhiệm như vậy.", scores: [0,1,1,1,1,1,1,0,1,1] },
+    ],
+  },
+  {
+    id: "Q10", layer: 3,
+    text: "Nếu công việc yêu cầu kiểm tra một chi tiết nhiều lần để đảm bảo không có sai sót, bạn:",
+    options: [
+      { k: "A", text: "Thấy hoàn toàn bình thường.", scores: [2,2,2,1,0,5,2,1,0,0] },
+      { k: "B", text: "Có thể làm tốt nếu tiêu chuẩn rõ ràng.", scores: [2,2,2,2,0,4,2,1,1,0] },
+      { k: "C", text: "Làm được nhưng không thích công việc quá tỉ mỉ.", scores: [1,1,1,2,1,2,1,2,1,1] },
+      { k: "D", text: "Rất khó chịu với kiểu công việc này.", scores: [0,1,1,1,2,0,0,2,2,2] },
+    ],
+  },
+  {
+    id: "Q11", layer: 3,
+    text: "Bạn cảm thấy thế nào với môi trường làm việc có nhịp độ nhanh, nhiều việc cần xử lý trong thời gian ngắn?",
+    options: [
+      { k: "A", text: "Tôi thích môi trường như vậy.", scores: [1,2,2,4,2,1,2,5,2,2] },
+      { k: "B", text: "Tôi có thể thích nghi tốt.", scores: [2,2,2,3,2,2,2,4,2,2] },
+      { k: "C", text: "Tôi làm được nhưng thích nhịp độ ổn định hơn.", scores: [2,2,2,2,1,3,2,2,1,1] },
+      { k: "D", text: "Tôi không phù hợp với áp lực thời gian liên tục.", scores: [1,1,1,1,1,2,1,0,1,1] },
+    ],
+  },
+  {
+    id: "Q12", layer: 3,
+    text: "Nếu phần lớn công việc của bạn yêu cầu giao tiếp trực tiếp với người khác, bạn:",
+    options: [
+      { k: "A", text: "Càng giao tiếp nhiều càng thấy có năng lượng.", scores: [2,0,1,4,4,1,0,4,5,2] },
+      { k: "B", text: "Thích giao tiếp khi nó gắn với việc tư vấn hoặc giải quyết nhu cầu cụ thể.", scores: [3,0,0,3,5,1,0,3,5,2] },
+      { k: "C", text: "Có thể giao tiếp nhưng không muốn đó là phần chính.", scores: [2,1,1,2,2,2,1,2,2,2] },
+      { k: "D", text: "Thích công việc tập trung vào sản phẩm, máy móc hoặc quy trình hơn.", scores: [0,4,3,2,0,4,3,1,0,1] },
+    ],
+  },
+
+  // ---------- LAYER 4 — BEHAVIORAL CHOICE ----------
+  {
+    id: "Q13", layer: 4,
+    text: "Bạn đang làm việc và phát hiện một vấn đề khiến kết quả có nguy cơ không đạt yêu cầu. Bạn sẽ ưu tiên:",
+    options: [
+      { k: "A", text: "Kiểm tra lại từng bước để xác định chính xác vấn đề nằm ở đâu.", scores: [2,4,2,2,0,5,3,2,0,1] },
+      { k: "B", text: "Tìm nguyên nhân và thử một cách xử lý khác.", scores: [0,5,2,2,0,3,3,4,0,4] },
+      { k: "C", text: "Trao đổi với người liên quan để hiểu rõ tình hình trước khi xử lý.", scores: [3,2,0,3,2,2,1,2,5,1] },
+      { k: "D", text: "Tìm phương án nhanh nhất để công việc không bị gián đoạn.", scores: [0,2,1,5,2,2,2,5,1,2] },
+    ],
+  },
+  {
+    id: "Q14", layer: 4,
+    text: "Một khách hàng không hài lòng và yêu cầu bạn xử lý ngay. Bạn sẽ làm gì trước?",
+    options: [
+      { k: "A", text: "Lắng nghe để hiểu chính xác vấn đề và nhu cầu của họ.", scores: [4,1,0,2,4,2,0,3,5,1] },
+      { k: "B", text: "Kiểm tra quy trình để xác định cách xử lý phù hợp.", scores: [1,2,0,4,2,5,1,2,2,0] },
+      { k: "C", text: "Tìm phương án nhanh nhất để dịch vụ được tiếp tục.", scores: [0,1,0,5,2,2,1,5,2,2] },
+      { k: "D", text: "Tìm hiểu nhu cầu để đưa ra một lựa chọn phù hợp hơn.", scores: [1,0,1,3,5,4,0,4,5,3] },
+    ],
+  },
+  {
+    id: "Q15", layer: 4,
+    text: "Bạn đang thực hiện một công việc thực hành và phát hiện kết quả chưa đạt yêu cầu. Bạn sẽ:",
+    options: [
+      { k: "A", text: "Làm lại theo đúng tiêu chuẩn và kiểm tra kỹ từng bước.", scores: [1,2,3,1,0,5,4,1,0,1] },
+      { k: "B", text: "Tìm nguyên nhân để điều chỉnh thao tác hoặc kỹ thuật.", scores: [0,5,2,1,0,4,5,2,0,2] },
+      { k: "C", text: "Thử một cách khác để cải thiện chất lượng sản phẩm.", scores: [0,2,5,1,0,3,4,4,0,5] },
+      { k: "D", text: "Hỏi người có kinh nghiệm để tìm cách xử lý phù hợp.", scores: [2,2,1,2,1,4,2,2,4,1] },
+    ],
+  },
+  {
+    id: "Q16", layer: 4,
+    text: "Bạn có hai lựa chọn công việc mức thu nhập và cơ hội phát triển tương đương — A: quy trình rõ ràng, độ chính xác cao, kết quả phụ thuộc kỹ năng chuyên môn. B: thường xuyên thay đổi theo khách hàng/tình huống, cần giao tiếp và ứng biến. Bạn nghiêng về:",
+    options: [
+      { k: "A", text: "Rất rõ ràng về A.", scores: [1,4,2,1,0,5,4,1,0,1] },
+      { k: "B", text: "Hơi nghiêng về A.", scores: [1,3,2,2,1,4,3,2,1,1] },
+      { k: "C", text: "Hơi nghiêng về B.", scores: [1,1,1,3,3,2,1,4,4,2] },
+      { k: "D", text: "Rất rõ ràng về B.", scores: [1,0,1,4,5,1,0,5,5,3] },
+    ],
+  },
+];
+
+// Germany roadmap — thứ tự thực sự có ý nghĩa (một quy trình) nên đánh số hợp lý
+const ROADMAP = [
+  { n: "01", title: "Xác định hướng ngành", text: "Từ kết quả FIT, chọn nhóm ngành phù hợp để tìm hiểu sâu hơn." },
+  { n: "02", title: "Khám phá ngành nghề", text: "Xem các ngành nghề cụ thể thuộc nhóm đã chọn." },
+  { n: "03", title: "Đối chiếu yêu cầu", text: "Kiểm tra yêu cầu của ngành / chương trình đang quan tâm." },
+  { n: "04", title: "Chuẩn bị tiếng Đức & kỹ năng", text: "Xây dựng năng lực ngôn ngữ và kỹ năng cần thiết cho lựa chọn đã xác định." },
+  { n: "05", title: "Chuẩn bị hồ sơ", text: "Tìm hiểu và chuẩn bị hồ sơ theo chương trình phù hợp." },
+  { n: "06", title: "Sẵn sàng cho lộ trình sang Đức", text: "Hoàn thiện các bước cần thiết theo chương trình đã lựa chọn." },
+];
+/* ============================================================
+   ENGINE — implements the exact 5-step pipeline from the spec:
+   Answer -> Dimension/Layer -> Normalize -> Layer Weight ->
+   Final Dimension -> Group Weight -> FIT
+   ============================================================ */
+
+function getQuestionsByLayer(layer) {
+  return QUESTIONS.filter((q) => q.layer === layer);
+}
+
+// Precompute, per layer, the min/max possible score for each dimension
+// (sum of per-question min/max across that layer), per the spec's rule
+// that Min/Max come from the Answer→Dimension matrix, not an assumed cap.
+function computeLayerBounds() {
+  const bounds = {}; // bounds[layer][dimIndex] = {min, max}
+  [1, 2, 3, 4].forEach((layer) => {
+    const qs = getQuestionsByLayer(layer);
+    const dims = new Array(10).fill(null).map(() => ({ min: 0, max: 0 }));
+    qs.forEach((q) => {
+      for (let d = 0; d < 10; d++) {
+        const vals = q.options.map((o) => o.scores[d]);
+        dims[d].min += Math.min(...vals);
+        dims[d].max += Math.max(...vals);
+      }
+    });
+    bounds[layer] = dims;
+  });
+  return bounds;
+}
+
+const LAYER_BOUNDS = computeLayerBounds();
+
+function computeResults(answers) {
+  // Step 1: Raw_d,l
+  const raw = { 1: new Array(10).fill(0), 2: new Array(10).fill(0), 3: new Array(10).fill(0), 4: new Array(10).fill(0) };
+  QUESTIONS.forEach((q) => {
+    const chosenKey = answers[q.id];
+    const opt = q.options.find((o) => o.k === chosenKey);
+    if (!opt) return;
+    for (let d = 0; d < 10; d++) raw[q.layer][d] += opt.scores[d];
+  });
+
+  // Step 2: normalize per dimension per layer -> 0..100
+  const norm = { 1: [], 2: [], 3: [], 4: [] };
+  [1, 2, 3, 4].forEach((layer) => {
+    for (let d = 0; d < 10; d++) {
+      const { min, max } = LAYER_BOUNDS[layer][d];
+      const r = raw[layer][d];
+      norm[layer][d] = max === min ? 50 : ((r - min) / (max - min)) * 100;
+    }
+  });
+
+  // Step 3: apply layer weight -> Final Dimension Score (0..100) x10
+  const finalDim = new Array(10).fill(0);
+  for (let d = 0; d < 10; d++) {
+    finalDim[d] =
+      norm[1][d] * LAYER_WEIGHTS[1] +
+      norm[2][d] * LAYER_WEIGHTS[2] +
+      norm[3][d] * LAYER_WEIGHTS[3] +
+      norm[4][d] * LAYER_WEIGHTS[4];
+  }
+
+  // Step 4: apply Group Dimension Weight -> FIT per group
+  const fit = {};
+  GROUP_ORDER.forEach((g) => {
+    let total = 0;
+    for (let d = 0; d < 10; d++) total += finalDim[d] * (GROUP_WEIGHTS[g][d] / 100);
+    fit[g] = total;
+  });
+
+  // Step 5: rank + gap
+  const ranking = GROUP_ORDER.map((g) => ({ code: g, fit: fit[g] })).sort((a, b) => b.fit - a.fit);
+  const gap = ranking[0].fit - ranking[1].fit;
+  const gapType = gap >= 10 ? "clear" : "overlap";
+
+  return { finalDim, fit, ranking, gap, gapType };
+}
+
+/* ============================================================
+   APP STATE + RENDER
+   ============================================================ */
+
+const state = {
+  screen: "landing", // landing | quiz | results
+  qIndex: 0,
+  answers: {},
+};
+
+const root = document.getElementById("app");
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === "class") node.className = v;
+    else if (k === "html") node.innerHTML = v;
+    else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  });
+  (Array.isArray(children) ? children : [children]).forEach((c) => {
+    if (c == null) return;
+    node.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+  });
+  return node;
+}
+
+function render() {
+  root.innerHTML = "";
+  if (state.screen === "landing") root.appendChild(renderLanding());
+  else if (state.screen === "quiz") root.appendChild(renderQuiz());
+  else if (state.screen === "results") root.appendChild(renderResults());
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- LANDING ---------------- */
+function renderLanding() {
+  const wrap = el("section", { class: "screen landing" });
+
+  const board = el("div", { class: "board-label flap-in" }, [
+    el("span", { class: "dot" }),
+    "ĐỊNH HƯỚNG NGÀNH NGHỀ · CHƯƠNG TRÌNH ĐỨC",
+  ]);
+
+  const title = el("h1", { class: "hero-title" }, [
+    "BẠN HỢP",
+    el("br"),
+    "NHÓM NGÀNH NÀO ",
+    el("span", { class: "accent" }, "TẠI ĐỨC"),
+    "?",
+  ]);
+
+  const sub = el(
+    "p",
+    { class: "hero-sub" },
+    "16 câu hỏi tình huống giúp bạn xác định nhóm ngành nghề phù hợp nhất trước khi chọn chương trình đào tạo nghề (Ausbildung) tại Đức — và biết mình cần chuẩn bị gì tiếp theo."
+  );
+
+  const meta = el("div", { class: "meta-row mono" }, [
+    el("span", {}, "16 CÂU"),
+    el("span", { class: "sep" }, "·"),
+    el("span", {}, "~5 PHÚT"),
+    el("span", { class: "sep" }, "·"),
+    el("span", {}, "6 NHÓM NGÀNH"),
+    el("span", { class: "sep" }, "·"),
+    el("span", {}, "KẾT QUẢ TỨC THÌ"),
+  ]);
+
+  const cta = el("button", { class: "btn btn-primary btn-lg", onclick: startQuiz }, [
+    "Bắt đầu khảo sát",
+    el("span", { class: "arrow" }, "→"),
+  ]);
+
+  const chips = el(
+    "div",
+    { class: "group-preview" },
+    GROUP_ORDER.map((g) =>
+      el("div", { class: "chip-preview" }, [
+        el("span", { class: `icon icon-${GROUPS[g].icon}`, html: ICONS[GROUPS[g].icon] }),
+        el("span", { class: "chip-code mono" }, g),
+        el("span", { class: "chip-name" }, GROUPS[g].short),
+      ])
+    )
+  );
+
+  wrap.append(board, title, sub, meta, cta, chips);
+  return wrap;
+}
+
+function startQuiz() {
+  state.screen = "quiz";
+  state.qIndex = 0;
+  state.answers = {};
+  render();
+}
+
+/* ---------------- QUIZ ---------------- */
+function renderQuiz() {
+  const q = QUESTIONS[state.qIndex];
+  const total = QUESTIONS.length;
+  const answered = state.answers[q.id];
+
+  const wrap = el("section", { class: "screen quiz" });
+
+  // progress: 4 segments matching layer weights
+  const progress = el(
+    "div",
+    { class: "progress-track" },
+    [1, 2, 3, 4].map((layer) => {
+      const qs = getQuestionsByLayer(layer);
+      const startIdx = QUESTIONS.findIndex((qq) => qq.layer === layer);
+      const doneInLayer = qs.filter((qq) => state.answers[qq.id] != null).length;
+      const isCurrent = q.layer === layer;
+      const segFill = Math.round((doneInLayer / qs.length) * 100);
+      return el("div", { class: `progress-seg ${isCurrent ? "is-current" : ""}`, style: `flex-grow:${LAYER_META[layer].pct}` }, [
+        el("div", { class: "progress-seg-fill", style: `width:${segFill}%` }),
+      ]);
+    })
+  );
+
+  const topRow = el("div", { class: "quiz-topbar" }, [
+    progress,
+    el("span", { class: "qcount mono" }, `CÂU ${String(state.qIndex + 1).padStart(2, "0")} / ${total}`),
+  ]);
+
+  const eyebrow = el("div", { class: "eyebrow mono" }, [
+    `LỚP ${"ABCD"[q.layer - 1]}`,
+    el("span", { class: "sep" }, "·"),
+    LAYER_META[q.layer].vn.toUpperCase(),
+  ]);
+
+  const qText = el("h2", { class: "q-text" }, q.text);
+
+  const options = el(
+    "div",
+    { class: "options" },
+    q.options.map((opt) =>
+      el(
+        "button",
+        {
+          class: `option-card ${answered === opt.k ? "is-selected" : ""}`,
+          onclick: () => selectOption(q.id, opt.k),
+        },
+        [el("span", { class: "opt-badge mono" }, opt.k), el("span", { class: "opt-text" }, opt.text)]
+      )
+    )
+  );
+
+  const nav = el("div", { class: "quiz-nav" }, [
+    el(
+      "button",
+      { class: "btn btn-ghost", onclick: goBack, ...(state.qIndex === 0 ? { disabled: "true" } : {}) },
+      "← Quay lại"
+    ),
+    el(
+      "button",
+      {
+        class: "btn btn-primary",
+        onclick: goNext,
+        ...(answered == null ? { disabled: "true" } : {}),
+      },
+      state.qIndex === total - 1 ? "Xem kết quả" : "Tiếp tục →"
+    ),
+  ]);
+
+  wrap.append(topRow, eyebrow, qText, options, nav);
+  return wrap;
+}
+
+function selectOption(qid, key) {
+  state.answers[qid] = key;
+  render();
+  // small delay auto-advance for flow, but keep manual control too
+}
+
+function goBack() {
+  if (state.qIndex === 0) return;
+  state.qIndex -= 1;
+  render();
+}
+
+function goNext() {
+  const q = QUESTIONS[state.qIndex];
+  if (state.answers[q.id] == null) return;
+  if (state.qIndex < QUESTIONS.length - 1) {
+    state.qIndex += 1;
+    render();
+  } else {
+    state.screen = "results";
+    render();
+  }
+}
+
+/* ---------------- RESULTS ---------------- */
+function renderResults() {
+  const { finalDim, fit, ranking, gap, gapType } = computeResults(state.answers);
+  const top = ranking[0];
+  const topGroup = GROUPS[top.code];
+
+  const wrap = el("section", { class: "screen results" });
+
+  const kicker = el("div", { class: "board-label flap-in" }, [el("span", { class: "dot" }), "KẾT QUẢ CỦA BẠN"]);
+
+  // Boarding-pass hero card
+  const gapBadge = el(
+    "span",
+    { class: `badge ${gapType === "clear" ? "badge-clear" : "badge-overlap"}` },
+    gapType === "clear" ? "FIT RÕ NÉT" : "PROFILE GIAO THOA"
+  );
+
+  const pass = el("div", { class: "boarding-pass" }, [
+    el("div", { class: "pass-main" }, [
+      el("div", { class: "pass-eyebrow mono" }, ["NHÓM NGÀNH NỔI TRỘI", gapBadge]),
+      el("div", { class: "pass-group" }, [
+        el("span", { class: `icon icon-lg icon-${topGroup.icon}`, html: ICONS[topGroup.icon] }),
+        el("div", {}, [
+          el("h2", { class: "pass-title" }, topGroup.name),
+          el("p", { class: "pass-blurb" }, topGroup.blurb),
+        ]),
+      ]),
+    ]),
+    el("div", { class: "pass-divider" }, Array.from({ length: 14 }, () => el("span", { class: "notch" }))),
+    el("div", { class: "pass-score" }, [
+      el("div", { class: "flap-number", "data-value": Math.round(top.fit) }, buildFlapDigits(Math.round(top.fit))),
+      el("div", { class: "score-label mono" }, "FIT / 100"),
+      el("div", { class: "score-code mono" }, `${topGroup.code}-${top.code === topGroup.code ? "01" : "00"}`),
+    ]),
+  ]);
+
+  // Profile — top dimensions
+  const dimScored = DIMENSIONS.map((d, i) => ({ ...d, score: finalDim[i] })).sort((a, b) => b.score - a.score);
+  const topDims = dimScored.slice(0, 6);
+
+  const profile = el("div", { class: "panel" }, [
+    el("h3", { class: "panel-title" }, "Bạn nổi bật ở"),
+    el(
+      "div",
+      { class: "dim-bars" },
+      topDims.map((d) =>
+        el("div", { class: "dim-row" }, [
+          el("span", { class: "dim-code mono" }, d.id),
+          el("span", { class: "dim-name" }, d.label),
+          el("div", { class: "dim-track" }, [el("div", { class: "dim-fill", style: `width:${Math.round(d.score)}%` })]),
+          el("span", { class: "dim-val mono" }, String(Math.round(d.score))),
+        ])
+      )
+    ),
+  ]);
+
+  // Top 3 departure board
+  const top3 = ranking.slice(0, 3);
+  const medals = ["🥇", "🥈", "🥉"];
+  const board3 = el("div", { class: "panel" }, [
+    el("h3", { class: "panel-title" }, "Top 3 nhóm ngành phù hợp"),
+    el(
+      "div",
+      { class: "depboard" },
+      top3.map((r, i) =>
+        el("div", { class: "depboard-row" }, [
+          el("span", { class: "medal" }, medals[i]),
+          el("span", { class: `icon icon-${GROUPS[r.code].icon}`, html: ICONS[GROUPS[r.code].icon] }),
+          el("span", { class: "depboard-name" }, GROUPS[r.code].name),
+          el("div", { class: "depboard-bar" }, [el("div", { class: "depboard-fill", style: `width:${Math.round(r.fit)}%` })]),
+          el("span", { class: "depboard-score mono" }, String(Math.round(r.fit))),
+        ])
+      )
+    ),
+    el(
+      "p",
+      { class: "fine-print" },
+      "Lưu ý: Top 3 chỉ là 3 nhóm có điểm FIT cao nhất — không đồng nghĩa bạn chắc chắn phù hợp cả ba. Hãy nhìn thêm khoảng chênh lệch (gap) và hồ sơ Dimension bên trên để hiểu rõ hơn."
+    ),
+  ]);
+
+  // full ranking toggle
+  const fullRankingBtn = el("button", { class: "btn btn-ghost btn-sm", onclick: toggleFullRanking }, "Xem toàn bộ 6 nhóm ngành ▾");
+  const fullRankingPanel = el("div", { class: "panel full-ranking hidden", id: "full-ranking" }, [
+    el(
+      "div",
+      { class: "depboard" },
+      ranking.map((r, i) =>
+        el("div", { class: "depboard-row" }, [
+          el("span", { class: "medal mono" }, String(i + 1).padStart(2, "0")),
+          el("span", { class: `icon icon-${GROUPS[r.code].icon}`, html: ICONS[GROUPS[r.code].icon] }),
+          el("span", { class: "depboard-name" }, GROUPS[r.code].name),
+          el("div", { class: "depboard-bar" }, [el("div", { class: "depboard-fill", style: `width:${Math.round(r.fit)}%` })]),
+          el("span", { class: "depboard-score mono" }, String(Math.round(r.fit))),
+        ])
+      )
+    ),
+  ]);
+
+  // Explore careers within top group
+  const explore = el("div", { class: "panel" }, [
+    el("h3", { class: "panel-title" }, ["Khám phá ngành nghề trong nhóm ", el("span", { class: "accent" }, topGroup.short)]),
+    el("p", { class: "fine-print" }, topGroup.reality),
+    el(
+      "div",
+      { class: "career-grid" },
+      topGroup.careers.map((c) => el("div", { class: "career-chip" }, c))
+    ),
+  ]);
+
+  // Germany roadmap
+  const roadmap = el("div", { class: "panel" }, [
+    el("h3", { class: "panel-title" }, "Lộ trình sang Đức"),
+    el(
+      "div",
+      { class: "roadmap" },
+      ROADMAP.map((step) =>
+        el("div", { class: "roadmap-step" }, [
+          el("span", { class: "roadmap-n mono" }, step.n),
+          el("div", {}, [el("h4", {}, step.title), el("p", {}, step.text)]),
+        ])
+      )
+    ),
+  ]);
+
+  const actions = el("div", { class: "results-actions" }, [
+    el("button", { class: "btn btn-ghost", onclick: restartQuiz }, "↺ Làm lại khảo sát"),
+    fullRankingBtn,
+  ]);
+
+  wrap.append(kicker, pass, profile, board3, actions, fullRankingPanel, explore, roadmap);
+
+  // trigger flap animation on mount
+  requestAnimationFrame(() => {
+    wrap.querySelectorAll(".flap-digit").forEach((digit, i) => {
+      setTimeout(() => digit.classList.add("flap-play"), i * 120);
+    });
+  });
+
+  return wrap;
+}
+
+function buildFlapDigits(value) {
+  const str = String(value).padStart(2, "0");
+  return str.split("").map((ch) =>
+    el("span", { class: "flap-digit" }, [el("span", { class: "flap-digit-inner" }, ch)])
+  );
+}
+
+function toggleFullRanking() {
+  const panel = document.getElementById("full-ranking");
+  if (panel) panel.classList.toggle("hidden");
+}
+
+function restartQuiz() {
+  state.screen = "landing";
+  state.qIndex = 0;
+  state.answers = {};
+  render();
+}
+
+/* ---------------- ICONS (inline SVG, stroke, currentColor) ---------------- */
+const ICONS = {
+  care: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20.5s-7-4.35-9.2-8.9C1.4 8.4 3 5 6.4 5c2 0 3.4 1.1 4.1 2.3C11.2 6.1 12.6 5 14.6 5 18 5 19.6 8.4 18.2 11.6 16 16.15 12 20.5 12 20.5Z"/><path d="M8.5 12h2l1-2 1.5 3 1-1.5h2"/></svg>`,
+  technical: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a3 3 0 1 0-4.9 3.3L4 15.4V19h3.6l5.8-5.8a3 3 0 1 0 3.3-4.9L19 6l-1.4-1.4Z"/><circle cx="12" cy="12" r="1"/></svg>`,
+  food: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8.5a4 4 0 0 1 4-4c.5-1 1.5-1.5 2-1.5s1.5.5 2 1.5a4 4 0 0 1 4 4c0 2-1.3 3.5-3 3.9V16H9v-3.6c-1.7-.4-3-1.9-3-3.9Z"/><path d="M8 20h8M9 16v4M15 16v4"/></svg>`,
+  service: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="16" height="11" rx="1.5"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/></svg>`,
+  business: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12.5 12 8l9 4.5M4 13v6l8 3 8-3v-6"/><path d="M12 11v10"/></svg>`,
+  craft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M20 6 7.7 12 20 18M7.7 12H4"/></svg>`,
+};
+
+render();
+
+</script>
+</body>
+</html>
